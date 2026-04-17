@@ -1,17 +1,13 @@
 import { supabase } from "@/lib/supabase";
 import { Session } from "@supabase/supabase-js";
 import React, { createContext, useEffect, useState } from "react";
-
-type AuthContextType = {
-  session: Session | null;
-  loading: boolean;
-  user: any | null;
-};
+import { AuthContextType } from "./Auth.types";
 
 export const AuthContext = createContext<AuthContextType>({
   session: null,
   loading: true,
   user: null,
+  signOut: () => {},
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -36,9 +32,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => subscription.unsubscribe();
   }, []);
 
+  function signOut() {
+    supabase.auth.signOut();
+  }
+
   return (
     <AuthContext.Provider
-      value={{ session, loading, user: session?.user ?? null }}
+      value={{ session, loading, user: session?.user ?? null, signOut }}
     >
       {children}
     </AuthContext.Provider>
