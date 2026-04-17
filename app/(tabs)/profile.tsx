@@ -1,12 +1,17 @@
 import { TabScreenTransition } from "@/components/TabScreenTransition";
-import { COLORS } from "@/constants/colors";
+import { useAuth } from "@/hooks/useAuth";
+import { AuthGate } from "@/modules/AuthGate";
 import { StyleSheet, Text, View } from "react-native";
 
 function ProfileScreen() {
+  const { user } = useAuth();
+
+  if (!user) return <AuthGate />;
+
   return (
     <TabScreenTransition>
       <View style={styles.container}>
-        <Text>Profile Screen</Text>
+        <Text>Profile Screen {JSON.stringify(user)}</Text>
       </View>
     </TabScreenTransition>
   );
@@ -19,6 +24,5 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: COLORS.background,
   },
 });

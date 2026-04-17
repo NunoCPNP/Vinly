@@ -1,4 +1,3 @@
-import { COLORS } from "@/constants/colors";
 import { StyleSheet, Text, View } from "react-native";
 
 function MyCollectionScreen() {
@@ -16,6 +15,5 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: COLORS.background,
   },
 });
