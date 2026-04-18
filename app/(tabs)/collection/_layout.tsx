@@ -35,13 +35,16 @@ function CollectionLayout() {
         <TopTabs.Screen
           name="index"
           options={{
-            title: t("My collection"),
-            tabBarLabel: t("My collection"),
+            title: t("collection.my_collection"),
+            tabBarLabel: t("collection.my_collection"),
           }}
         />
         <TopTabs.Screen
           name="add"
-          options={{ title: t("Add new item"), tabBarLabel: t("Add new item") }}
+          options={{
+            title: t("collection.add_new_item"),
+            tabBarLabel: t("collection.add_new_item"),
+          }}
         />
       </TopTabs>
     </TabScreenTransition>

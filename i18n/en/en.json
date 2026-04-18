@@ -1,13 +1,13 @@
 {
   "navigation": {
-    "Home": "Home",
-    "Explore": "Explore",
-    "Collection": "Collection",
-    "Profile": "Profile"
+    "home": "Home",
+    "explore": "Explore",
+    "collection": "Collection",
+    "profile": "Profile"
   },
   "collection": {
-    "My_collection": "My collection",
-    "Add_new_item": "Add new item"
+    "my_collection": "My collection",
+    "add_new_item": "Add new item"
   },
   "login": {
     "title": "Welcome back",

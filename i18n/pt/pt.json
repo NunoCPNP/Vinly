@@ -1,13 +1,13 @@
 {
   "navigation": {
-    "Home": "Início",
-    "Explore": "Explorar",
-    "Collection": "Coleção",
-    "Profile": "Perfil"
+    "home": "Início",
+    "explore": "Explorar",
+    "collection": "Coleção",
+    "profile": "Perfil"
   },
   "collection": {
-    "My_collection": "A minha coleção",
-    "Add_new_item": "Adicionar novo item"
+    "my_collection": "A minha coleção",
+    "add_new_item": "Adicionar novo item"
   },
   "login": {
     "title": "Bem-vindo de volta",

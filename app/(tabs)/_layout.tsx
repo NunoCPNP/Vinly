@@ -16,10 +16,19 @@ function TabsLayout() {
         tabBar={(props) => <Navigation {...props} />}
         screenOptions={{ headerShown: false }}
       >
-        <Tabs.Screen name="index" options={{ title: t("Home") }} />
-        <Tabs.Screen name="explore" options={{ title: t("Explore") }} />
-        <Tabs.Screen name="collection" options={{ title: t("Collection") }} />
-        <Tabs.Screen name="profile" options={{ title: t("Profile") }} />
+        <Tabs.Screen name="index" options={{ title: t("navigation.home") }} />
+        <Tabs.Screen
+          name="explore"
+          options={{ title: t("navigation.explore") }}
+        />
+        <Tabs.Screen
+          name="collection"
+          options={{ title: t("navigation.collection") }}
+        />
+        <Tabs.Screen
+          name="profile"
+          options={{ title: t("navigation.profile") }}
+        />
       </Tabs>
     </SafeAreaView>
   );
