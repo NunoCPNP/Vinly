@@ -1,11 +1,15 @@
-import { Button, Input } from "@/components";
+import { Button, Input, Typography } from "@/components";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Alert, StyleSheet, View } from "react-native";
+import { useTranslation } from "react-i18next";
+import { Pressable, StyleSheet, View } from "react-native";
+import { toast } from "sonner-native";
 
 export function Login() {
   const router = useRouter();
+  const { t } = useTranslation();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -18,35 +22,51 @@ export function Login() {
       password,
     });
 
-    if (error) Alert.alert("Login Failed", error.message);
+    if (error)
+      toast.error(t("login.login_failed"), { description: error.message });
+
     setLoading(false);
   }
 
   return (
     <View style={styles.container}>
+      <View>
+        <Typography
+          value={t("login.title")}
+          variant="h1"
+          bold={true}
+          center={true}
+        />
+        <View style={styles.subtitleContainer}>
+          <Typography value={t("login.subtitle")} variant="h4" />
+          <Pressable onPress={() => router.push("/register")}>
+            <Typography value={t("login.sign_up")} variant="h4" bold={true} />
+          </Pressable>
+        </View>
+      </View>
       <Input
-        label="E-Mail Address"
-        placeholder="Enter your email address"
+        label={t("login.email")}
+        placeholder={t("login.email_placeholder")}
         value={email}
         onChangeText={setEmail}
         secureTextEntry={false}
       />
       <Input
-        label="Password"
-        placeholder="Enter your password"
+        label={t("login.password")}
+        placeholder={t("login.password_placeholder")}
         value={password}
         onChangeText={setPassword}
         secureTextEntry={true}
       />
       <View style={styles.buttonsContainer}>
         <Button
-          title="Sign In"
+          title={t("login.sign_in")}
           disabled={loading}
           onPress={signInWithEmail}
           type="primary"
         />
         <Button
-          title="Sign Up"
+          title={t("login.create_account")}
           disabled={loading}
           onPress={() => router.push("/register")}
           type="secondary"
@@ -60,6 +80,15 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
     gap: 16,
+    marginTop: 60,
+  },
+  subtitleContainer: {
+    marginTop: 10,
+    marginBottom: 20,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 4,
   },
   buttonsContainer: {
     marginTop: 16,

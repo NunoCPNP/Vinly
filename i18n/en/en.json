@@ -1,8 +1,25 @@
 {
-  "Home": "Home",
-  "Explore": "Explore",
-  "Collection": "Collection",
-  "Profile": "Profile",
-  "My collection": "My collection",
-  "Add new item": "Add new item"
+  "navigation": {
+    "Home": "Home",
+    "Explore": "Explore",
+    "Collection": "Collection",
+    "Profile": "Profile"
+  },
+  "collection": {
+    "My_collection": "My collection",
+    "Add_new_item": "Add new item"
+  },
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Don't have an account?",
+    "email": "Email",
+    "email_placeholder": "Enter your email address",
+    "password": "Password",
+    "password_placeholder": "Enter your password",
+    "sign_in": "Sign in",
+    "sign_up": "Sign up",
+    "create_account": "Create account",
+    "forgot_password": "Forgot password",
+    "login_failed": "Login failed"
+  }
 }
