@@ -1,3 +1,5 @@
+import "@/i18n";
+
 import { AuthProvider } from "@/contexts/Auth";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";

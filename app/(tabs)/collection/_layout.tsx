@@ -7,6 +7,7 @@ import {
 } from "@react-navigation/material-top-tabs";
 import { ParamListBase, TabNavigationState } from "@react-navigation/native";
 import { withLayoutContext } from "expo-router";
+import { useTranslation } from "react-i18next";
 
 const MaterialTopTabs = createMaterialTopTabNavigator();
 
@@ -18,6 +19,8 @@ const TopTabs = withLayoutContext<
 >(MaterialTopTabs.Navigator);
 
 function CollectionLayout() {
+  const { t } = useTranslation();
+
   return (
     <TabScreenTransition>
       <TopTabs
@@ -31,11 +34,14 @@ function CollectionLayout() {
       >
         <TopTabs.Screen
           name="index"
-          options={{ title: "My collection", tabBarLabel: "My collection" }}
+          options={{
+            title: t("My collection"),
+            tabBarLabel: t("My collection"),
+          }}
         />
         <TopTabs.Screen
           name="add"
-          options={{ title: "Add new item", tabBarLabel: "Add new item" }}
+          options={{ title: t("Add new item"), tabBarLabel: t("Add new item") }}
         />
       </TopTabs>
     </TabScreenTransition>
