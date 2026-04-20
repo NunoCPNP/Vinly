@@ -1,12 +1,15 @@
-import { Button, Input, Typography } from "@/components";
+import { Button, Input, Logo, Typography } from "@/components";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, View } from "react-native";
 import { toast } from "sonner-native";
+import { LoginProps } from "./Login.types";
 
-export function Login() {
+import { GoBackButton } from "./components";
+
+export function Login({ withGoBackButton = false }: LoginProps) {
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -30,6 +33,7 @@ export function Login() {
 
   return (
     <View style={styles.container}>
+      <Logo />
       <View>
         <Typography
           value={t("login.title")}
@@ -72,6 +76,7 @@ export function Login() {
           type="secondary"
         />
       </View>
+      {withGoBackButton && <GoBackButton label={t("login.go_back")} />}
     </View>
   );
 }

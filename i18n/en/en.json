@@ -20,6 +20,7 @@
     "sign_up": "Sign up",
     "create_account": "Create account",
     "forgot_password": "Forgot password",
-    "login_failed": "Login failed"
+    "login_failed": "Login failed",
+    "go_back": "Go back"
   }
 }

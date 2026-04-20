@@ -20,6 +20,7 @@
     "sign_up": "Criar conta",
     "create_account": "Criar conta",
     "forgot_password": "Esqueceu sua senha",
-    "login_failed": "O login falhou"
+    "login_failed": "O login falhou",
+    "go_back": "Voltar"
   }
 }
