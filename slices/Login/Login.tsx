@@ -1,78 +1,66 @@
-import { Button, Input, Logo, Typography } from "@/components";
-import { supabase } from "@/lib/supabase";
+import { Button, Input } from "@/components";
 import { useRouter } from "expo-router";
-import { useState } from "react";
+import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { Pressable, StyleSheet, View } from "react-native";
-import { toast } from "sonner-native";
+import { StyleSheet, View } from "react-native";
 import { LoginProps } from "./Login.types";
-
-import { GoBackButton } from "./components";
+import { GoBackButton, Header } from "./components";
+import { useLogin } from "./hooks/useLogin/useLogin";
 
 export function Login({ withGoBackButton = false }: LoginProps) {
   const router = useRouter();
   const { t } = useTranslation();
-
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  // --- SIGN IN ---
-  async function signInWithEmail() {
-    setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (error)
-      toast.error(t("login.login_failed"), { description: error.message });
-
-    setLoading(false);
-  }
+  const { control, handleSubmit, signInWithEmail, isSubmitting, errors } =
+    useLogin();
 
   return (
     <View style={styles.container}>
-      <Logo />
+      <Header />
       <View>
-        <Typography
-          value={t("login.title")}
-          variant="h1"
-          bold={true}
-          center={true}
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              label={t("login.email")}
+              placeholder={t("login.email_placeholder")}
+              value={value}
+              onChangeText={onChange}
+              secureTextEntry={false}
+              error={!!errors.email?.message}
+            />
+          )}
         />
-        <View style={styles.subtitleContainer}>
-          <Typography value={t("login.subtitle")} variant="h4" />
-          <Pressable onPress={() => router.push("/register")}>
-            <Typography value={t("login.sign_up")} variant="h4" bold={true} />
-          </Pressable>
-        </View>
       </View>
-      <Input
-        label={t("login.email")}
-        placeholder={t("login.email_placeholder")}
-        value={email}
-        onChangeText={setEmail}
-        secureTextEntry={false}
-      />
-      <Input
-        label={t("login.password")}
-        placeholder={t("login.password_placeholder")}
-        value={password}
-        onChangeText={setPassword}
-        secureTextEntry={true}
-      />
+      <View>
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, value } }) => (
+            <Input
+              label={t("login.password")}
+              placeholder={t("login.password_placeholder")}
+              value={value}
+              onChangeText={onChange}
+              secureTextEntry={true}
+              error={!!errors.password?.message}
+            />
+          )}
+        />
+      </View>
       <View style={styles.buttonsContainer}>
         <Button
-          title={t("login.sign_in")}
-          disabled={loading}
-          onPress={signInWithEmail}
+          title={t("login.login")}
+          disabled={isSubmitting}
+          dimWhenDisabled={false}
+          onPress={handleSubmit(signInWithEmail)}
           type="primary"
         />
         <Button
           title={t("login.create_account")}
-          disabled={loading}
-          onPress={() => router.push("/register")}
+          disabled={isSubmitting}
+          dimWhenDisabled={false}
+          onPress={() => router.replace("/register")}
           type="secondary"
         />
       </View>
@@ -85,15 +73,7 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
     gap: 16,
-    marginTop: 60,
-  },
-  subtitleContainer: {
-    marginTop: 10,
-    marginBottom: 20,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center",
-    gap: 4,
+    marginTop: 40,
   },
   buttonsContainer: {
     marginTop: 16,

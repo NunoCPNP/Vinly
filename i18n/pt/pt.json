@@ -16,11 +16,12 @@
     "email_placeholder": "Digite seu endereço de email",
     "password": "Password",
     "password_placeholder": "Digite sua password",
-    "sign_in": "Entrar",
+    "login": "Entrar",
     "sign_up": "Criar conta",
     "create_account": "Criar conta",
     "forgot_password": "Esqueceu sua senha",
     "login_failed": "O login falhou",
-    "go_back": "Voltar"
+    "go_back": "Voltar",
+    "validation_mandatory_field": "Campo obrigatório"
   }
 }

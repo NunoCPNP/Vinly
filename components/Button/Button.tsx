@@ -23,11 +23,12 @@ export function CustomButton({
   type,
   title,
   disabled = false,
+  dimWhenDisabled = true,
   onPress,
 }: ButtonProps) {
   const style: ButtonStyle = {
     ...TYPE_STYLE[type],
-    ...(disabled && { opacity: 0.5 }),
+    ...(disabled && dimWhenDisabled && { opacity: 0.5 }),
   };
 
   return (

@@ -4,4 +4,5 @@ export type InputProps = {
   onChangeText: (text: string) => void;
   secureTextEntry: boolean;
   label?: string;
+  error?: boolean;
 };

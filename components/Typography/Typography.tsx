@@ -15,6 +15,7 @@ export function Typography({
   variant,
   center = false,
   bold = false,
+  error = false,
 }: TypographyProps) {
   const style: TextStyle = {
     ...VARIANT_STYLE[variant],
@@ -22,5 +23,5 @@ export function Typography({
     fontWeight: bold ? "700" : "400",
   };
 
-  return <Text style={style}>{value}</Text>;
+  return <Text style={[style, error && { color: COLORS.error }]}>{value}</Text>;
 }

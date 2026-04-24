@@ -5,4 +5,5 @@ export type TypographyProps = {
   value: string;
   center?: boolean;
   bold?: boolean;
+  error?: boolean;
 };

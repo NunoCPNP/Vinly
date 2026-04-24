@@ -4,4 +4,5 @@ export const COLORS = {
   secondary: "#465e50",
   white: "#FFF",
   black: "#000",
+  error: "#b00020",
 };

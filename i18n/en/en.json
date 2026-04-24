@@ -16,11 +16,12 @@
     "email_placeholder": "Enter your email address",
     "password": "Password",
     "password_placeholder": "Enter your password",
-    "sign_in": "Sign in",
-    "sign_up": "Sign up",
+    "login": "Login",
+    "sign_up": "Sign Up",
     "create_account": "Create account",
     "forgot_password": "Forgot password",
     "login_failed": "Login failed",
-    "go_back": "Go back"
+    "go_back": "Go back",
+    "validation_mandatory_field": "Mandatory field"
   }
 }

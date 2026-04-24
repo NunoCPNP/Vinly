@@ -9,11 +9,18 @@ export function Input({
   onChangeText,
   secureTextEntry,
   label,
+  error = false,
 }: InputProps) {
   return (
     <View style={styles.container}>
       {label && (
-        <Typography value={label} center={true} variant="h4" bold={true} />
+        <Typography
+          value={label}
+          center={true}
+          variant="h4"
+          bold={true}
+          error={error}
+        />
       )}
       <TextInput
         placeholder={placeholder}
