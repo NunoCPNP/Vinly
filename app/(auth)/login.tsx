@@ -1,5 +1,5 @@
 import { TabScreenTransition } from "@/components/TabScreenTransition";
-import { Login } from "@/modules/Login";
+import { Login } from "@/slices";
 
 function LoginScreen() {
   return (

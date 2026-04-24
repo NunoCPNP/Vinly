@@ -21,7 +21,10 @@ function RootLayout() {
       <AuthProvider>
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+          <Stack.Screen
+            name="(auth)"
+            options={{ headerShown: false, animation: "ios_from_left" }}
+          />
           <Stack.Screen name="+not-found" />
         </Stack>
         <Toaster richColors={false} invert={true} />

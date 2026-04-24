@@ -16,25 +16,21 @@ export function TabScreenTransition({
 }: TabScreenTransitionProps) {
   const isFocused = useIsFocused();
   const opacity = useSharedValue(0);
-  const translateY = useSharedValue(12);
 
   useEffect(() => {
     if (isFocused) {
       opacity.value = 0;
-      translateY.value = 12;
+
       opacity.value = withTiming(1, ENTER);
-      translateY.value = withTiming(0, ENTER);
     } else {
       cancelAnimation(opacity);
-      cancelAnimation(translateY);
+
       opacity.value = 0;
-      translateY.value = 12;
     }
-  }, [isFocused, opacity, translateY]);
+  }, [isFocused, opacity]);
 
   const animatedStyle = useAnimatedStyle(() => ({
     opacity: opacity.value,
-    transform: [{ translateY: translateY.value }],
   }));
 
   return (

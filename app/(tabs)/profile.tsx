@@ -1,6 +1,6 @@
 import { TabScreenTransition } from "@/components/TabScreenTransition";
 import { useAuth } from "@/hooks/useAuth";
-import { Login } from "@/modules/Login";
+import { Login } from "@/slices";
 import { Button, StyleSheet, Text, View } from "react-native";
 
 function ProfileScreen() {
