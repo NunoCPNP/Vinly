@@ -23,7 +23,7 @@ function RootLayout() {
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
           <Stack.Screen
             name="(auth)"
-            options={{ headerShown: false, animation: "ios_from_left" }}
+            options={{ headerShown: false, animation: "slide_from_bottom" }}
           />
           <Stack.Screen name="+not-found" />
         </Stack>

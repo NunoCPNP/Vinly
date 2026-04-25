@@ -1,34 +1,20 @@
 import { TabScreenTransition } from "@/components/TabScreenTransition";
 import { useAuth } from "@/hooks/useAuth";
-import { Login } from "@/slices";
-import { Button, StyleSheet, Text, View } from "react-native";
+import { Profile } from "@/slices";
+import { Redirect } from "expo-router";
 
 function ProfileScreen() {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
 
-  if (!user)
-    return (
-      <TabScreenTransition>
-        <Login />
-      </TabScreenTransition>
-    );
+  if (!user) {
+    return <Redirect href="/(auth)/login" />;
+  }
 
   return (
     <TabScreenTransition>
-      <View style={styles.container}>
-        <Text>Profile Screen {JSON.stringify(user)}</Text>
-        <Button title="Sign Out" onPress={signOut} />
-      </View>
+      <Profile user={user} />
     </TabScreenTransition>
   );
 }
 
 export default ProfileScreen;
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-});

@@ -26,26 +26,12 @@ export function Header() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    paddingHorizontal: 20,
-    gap: 16,
-    marginTop: 40,
-  },
   subtitleContainer: {
     marginTop: 10,
-    marginBottom: 20,
+    marginBottom: 24,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     gap: 4,
-  },
-  buttonsContainer: {
-    marginTop: 16,
-    gap: 10,
-  },
-  errorText: {
-    marginTop: 4,
-    fontSize: 12,
-    color: "#b00020",
   },
 });
