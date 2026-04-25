@@ -4,10 +4,10 @@ import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { LoginProps } from "./Login.types";
-import { GoBackButton, Header } from "./components";
+import { CancelButton, Header } from "./components";
 import { useLogin } from "./hooks/useLogin/useLogin";
 
-export function Login({ withGoBackButton = false }: LoginProps) {
+export function Login({ withGoCancelButton = false }: LoginProps) {
   const router = useRouter();
   const { t } = useTranslation();
   const { control, handleSubmit, signInWithEmail, isSubmitting, errors } =
@@ -25,8 +25,9 @@ export function Login({ withGoBackButton = false }: LoginProps) {
               label={t("login.email")}
               placeholder={t("login.email_placeholder")}
               value={value}
-              onChangeText={onChange}
+              onChangeText={(text) => onChange(text.toLowerCase())}
               secureTextEntry={false}
+              autoCapitalize="none"
               error={!!errors.email?.message}
             />
           )}
@@ -64,7 +65,7 @@ export function Login({ withGoBackButton = false }: LoginProps) {
           type="secondary"
         />
       </View>
-      {withGoBackButton && <GoBackButton label={t("login.go_back")} />}
+      {withGoCancelButton && <CancelButton label={t("login.cancel")} />}
     </View>
   );
 }

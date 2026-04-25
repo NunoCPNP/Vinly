@@ -1,5 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "expo-router";
 import type { TFunction } from "i18next";
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -19,8 +20,10 @@ function createLoginFormSchema(t: TFunction) {
 export type LoginFormValues = z.infer<ReturnType<typeof createLoginFormSchema>>;
 
 export function useLogin() {
+  const router = useRouter();
   const { t } = useTranslation();
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const formSchema = useMemo(() => createLoginFormSchema(t), [t]);
 
   const form = useForm<LoginFormValues>({
@@ -45,6 +48,10 @@ export function useLogin() {
 
       if (error)
         toast.error(t("login.login_failed"), { description: error.message });
+
+      toast.success(t("login.login_successful"));
+
+      router.replace("/(tabs)");
     } finally {
       setIsSubmitting(false);
     }

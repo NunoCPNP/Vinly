@@ -10,6 +10,7 @@ export function Input({
   secureTextEntry,
   label,
   error = false,
+  autoCapitalize,
 }: InputProps) {
   return (
     <View style={styles.container}>
@@ -25,8 +26,9 @@ export function Input({
       <TextInput
         placeholder={placeholder}
         onChangeText={onChangeText}
-        value={value}
+        value={value ?? ""}
         secureTextEntry={secureTextEntry}
+        autoCapitalize={autoCapitalize}
         style={styles.input}
       />
     </View>

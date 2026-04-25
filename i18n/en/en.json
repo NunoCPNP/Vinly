@@ -10,7 +10,7 @@
     "add_new_item": "Add new item"
   },
   "login": {
-    "title": "Welcome back",
+    "title": "Welcome to Vinly",
     "subtitle": "Don't have an account?",
     "email": "Email",
     "email_placeholder": "Enter your email address",
@@ -21,7 +21,33 @@
     "create_account": "Create account",
     "forgot_password": "Forgot password",
     "login_failed": "Login failed",
-    "go_back": "Go back",
-    "validation_mandatory_field": "Mandatory field"
+    "cancel": "Cancel",
+    "validation_mandatory_field": "Mandatory field",
+    "login_successful": "Login completed successfully"
+  },
+  "register": {
+    "title": "Create your account",
+    "auth_subtitle": "Already have an account?",
+    "user_subtitle": "Give us some information about you",
+    "login": "Login",
+    "username": "Username",
+    "username_placeholder": "Enter your username",
+    "first_name": "First name",
+    "first_name_placeholder": "Enter your first name",
+    "last_name": "Last name",
+    "last_name_placeholder": "Enter your last name",
+    "email": "Email",
+    "email_placeholder": "Enter your email address",
+    "password": "Password",
+    "password_placeholder": "Enter your password",
+    "confirm_password": "Confirm password",
+    "confirm_password_placeholder": "Confirm your password",
+    "validation_mandatory_field": "Mandatory field",
+    "validation_passwords_must_match": "Passwords must match",
+    "create_your_account": "Create your account",
+    "cancel": "Cancel",
+    "register_failed": "Registration failed",
+    "finish_registration": "Finish registration",
+    "registration_successful": "Registration completed successfully"
   }
 }

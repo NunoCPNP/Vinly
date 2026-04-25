@@ -1,3 +1,5 @@
+import type { TextInputProps } from "react-native";
+
 export type InputProps = {
   placeholder: string;
   value: string;
@@ -5,4 +7,5 @@ export type InputProps = {
   secureTextEntry: boolean;
   label?: string;
   error?: boolean;
+  autoCapitalize?: TextInputProps["autoCapitalize"];
 };

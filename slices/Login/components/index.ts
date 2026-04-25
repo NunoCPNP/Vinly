@@ -1,3 +1,3 @@
-export * from "./GoBackButton";
+export * from "./CancelButton";
 export * from "./Header";
 

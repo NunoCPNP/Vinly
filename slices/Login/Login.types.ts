@@ -1,3 +1,3 @@
 export type LoginProps = {
-  withGoBackButton?: boolean;
+  withGoCancelButton?: boolean;
 };

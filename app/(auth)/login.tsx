@@ -4,7 +4,7 @@ import { Login } from "@/slices";
 function LoginScreen() {
   return (
     <TabScreenTransition>
-      <Login withGoBackButton={true} />
+      <Login withGoCancelButton={true} />
     </TabScreenTransition>
   );
 }

@@ -15,6 +15,13 @@
       "when": 1777035643916,
       "tag": "0001_mushy_enchantress",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1777071940060,
+      "tag": "0002_violet_princess_powerful",
+      "breakpoints": true
     }
   ]
 }
