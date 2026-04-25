@@ -14,11 +14,13 @@ import {
   UserRow,
 } from "./Auth.types";
 
-async function loadUserProfileByEmail(email: string): Promise<UserRow | null> {
+async function loadUserProfileByAuthId(
+  authUserId: string,
+): Promise<UserRow | null> {
   const { data, error } = await supabase
     .from("users")
     .select("*")
-    .eq("email", email)
+    .eq("id", authUserId)
     .maybeSingle();
 
   if (error) {
@@ -63,23 +65,23 @@ export function AuthProvider({ children }: AuthProviderProps) {
   }, []);
 
   const refetchUserProfile = useCallback(async () => {
-    const email = session?.user?.email;
+    const authUserId = session?.user?.id;
 
-    if (!email) {
+    if (!authUserId) {
       return;
     }
 
     setIsProfileLoading(true);
 
-    const userProfile = await loadUserProfileByEmail(email);
+    const userProfile = await loadUserProfileByAuthId(authUserId);
     setProfile(userProfile);
 
     setIsProfileLoading(false);
-  }, [session?.user?.email]);
+  }, [session?.user?.id]);
 
   useEffect(() => {
-    const email = session?.user?.email;
-    if (!email) {
+    const authUserId = session?.user?.id;
+    if (!authUserId) {
       setProfile(null);
       setIsProfileLoading(false);
       return;
@@ -88,7 +90,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     let cancelled = false;
     setIsProfileLoading(true);
 
-    void loadUserProfileByEmail(email).then((row) => {
+    void loadUserProfileByAuthId(authUserId).then((row) => {
       if (cancelled) {
         return;
       }
@@ -99,7 +101,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
     return () => {
       cancelled = true;
     };
-  }, [session?.user?.id, session?.user?.email]);
+  }, [session?.user?.id]);
 
   const signOut = useCallback(() => {
     setProfile(null);

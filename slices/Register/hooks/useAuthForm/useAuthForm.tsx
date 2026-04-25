@@ -51,7 +51,7 @@ export function useAuthForm({ setStep }: UseAuthFormProps) {
     setIsSubmitting(true);
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email: values.email,
         password: values.password,
       });
@@ -59,6 +59,15 @@ export function useAuthForm({ setStep }: UseAuthFormProps) {
       if (error) {
         toast.error(t("register.register_failed"), {
           description: error.message,
+        });
+
+        return;
+      }
+
+      if (!data.session) {
+        toast.error(t("register.register_failed"), {
+          description:
+            "Please confirm your email first, then sign in to finish your profile.",
         });
 
         return;

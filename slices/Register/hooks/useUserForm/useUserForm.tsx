@@ -31,7 +31,7 @@ export type RegisterFormValues = z.infer<
 
 type NewUserRow = Omit<
   InferInsertModel<typeof usersTable>,
-  "id" | "createdAt" | "updatedAt"
+  "createdAt" | "updatedAt"
 >;
 
 export function useUserForm() {
@@ -58,10 +58,18 @@ export function useUserForm() {
     setIsSubmitting(true);
 
     try {
+      if (!user?.id || !user.email) {
+        toast.error(t("register.register_failed"), {
+          description: "Missing authenticated user context.",
+        });
+        return;
+      }
+
       const newUser: NewUserRow = {
+        id: user.id,
         firstName: values.firstName,
         lastName: values.lastName,
-        email: user?.email ?? "",
+        email: user.email,
         username: values.username,
       };
 
@@ -70,6 +78,14 @@ export function useUserForm() {
         .insert(newUser);
 
       if (insertError) {
+        if (insertError.code === "42501") {
+          toast.error(t("register.register_failed"), {
+            description: t("register.register_failed_description"),
+          });
+
+          return;
+        }
+
         toast.error(t("register.register_failed"), {
           description: insertError.message,
         });

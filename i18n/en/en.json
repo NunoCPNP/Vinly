@@ -47,6 +47,7 @@
     "create_your_account": "Create your account",
     "cancel": "Cancel",
     "register_failed": "Registration failed",
+    "register_failed_description": "You do not have permission to create this profile. Check users table RLS policies.",
     "finish_registration": "Finish registration",
     "registration_successful": "Registration completed successfully"
   }
